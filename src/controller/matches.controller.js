@@ -5,9 +5,11 @@ import fs from "fs";
 
 export const matchesController = {
   getAllMatches: async (req, res, sport) => {
-    const matchToDisplay = matches.filter(
+    let matchToDisplay = matches.filter(
       (m) => m !== null && m.category === sport
     );
+    //Condition to display all matches or selective matches
+    sport === "all" ? (matchToDisplay = matches) : matchToDisplay;
     //Matches form the text file
     // const matchesFromTxtFile = await fs.readFile("matches.txt", "utf8");
     if (matchToDisplay.length !== 0) {
@@ -22,7 +24,7 @@ export const matchesController = {
       // res.end(matchesFromTxtFile, null, 2);
     } else {
       res.writeHead(404, { "Content-Type": "application/json" });
-      res.end(JSON.stringify("No matches found"));
+      res.end(JSON.stringify("No matches found", null, 2));
     }
   },
 
@@ -37,10 +39,12 @@ export const matchesController = {
       const finalData = JSON.parse(body);
 
       matches.push(finalData);
-      fs.appendFile("matches.txt", JSON.stringify(finalData, null, 2), "utf8");
-      console.log(matches);
-      //   res.writeHead(200, { "Content-Type": "application/json" });
-      //   res.end(JSON.stringify(matches, null, 2));
+      // fs.appendFile("matches.txt", JSON.stringify(finalData, null, 2), () =>
+      //   console.log("File appended")
+      // );
+      // console.log(matches);
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(JSON.stringify(matches, null, 2));
     });
   },
 

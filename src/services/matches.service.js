@@ -19,7 +19,7 @@ export const matches = [
       "https://upload.wikimedia.org/wikipedia/commons/9/9b/Flag_of_Nepal.svg",
     teamB: "England",
     teamBLogo:
-      "https://upload.wikimedia.org/wikipedia/commons/4/41/Flag_of_England.svg",
+      "https://upload.wikimedia.org/wikipedia/commons/b/be/Flag_of_England.svg",
     matchTime: "20:00",
     match: "Nepal vs England",
     status: "Match yet to start",
@@ -29,10 +29,10 @@ export const matches = [
     category: "football",
     teamA: "Portugal",
     teamALogo:
-      "https://upload.wikimedia.org/wikipedia/commons/9/9b/Flag_of_Portugal.svg",
+      "https://upload.wikimedia.org/wikipedia/commons/5/5c/Flag_of_Portugal.svg",
     teamB: "Germany",
     teamBLogo:
-      "https://upload.wikimedia.org/wikipedia/commons/4/41/Flag_of_Germany.svg",
+      "https://upload.wikimedia.org/wikipedia/commons/b/ba/Flag_of_Germany.svg",
     matchTime: "20:00",
     match: "Portugal vs Germany",
   },
@@ -90,9 +90,9 @@ export const matches = [
     teamA: "Nepal",
     teamALogo:
       "https://upload.wikimedia.org/wikipedia/commons/9/9b/Flag_of_Nepal.svg",
-    teamB: "India",
+    teamB: "West Indies",
     teamBLogo:
-      "https://upload.wikimedia.org/wikipedia/commons/4/41/Flag_of_India.svg",
+      "https://upload.wikimedia.org/wikipedia/commons/1/18/WestIndiesCricketFlagPre1999.svg",
     matchTime: "20:00",
     match: "Nepal vs West Indies",
   },
