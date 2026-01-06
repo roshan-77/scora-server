@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scora App</title>
+  </head>
+  <body>
+    Welcome to scora app Front end
+    <div>
+      <div style="display: flex; flex-wrap: wrap" class="score-container"></div>
+    </div>
+    <script>
+      const scoreContainer = document.querySelector(".score-container");
+      const team = document.querySelectorAll(".team");
+      let matchData = [];
+      async function fetchData() {
+        try {
+          const res = await fetch("http://localhost:9000/football/matches");
+          const data = await res.json();
+          matchData.push(...data);
+          console.log(matchData);
+
+          // Now build the DOM
+          matchData.forEach((match) => {
+            scoreContainer.innerHTML += `
+        <div class="team">
+          <img style = "width:20px" src="${match.teamALogo}" alt="${match.teamA}" />
+        </div>
+        <div class="time">${match.matchTime}</div>
+        <div class="team">
+          <img style = "width:20px" src="${match.teamBLogo}" alt="${match.teamB}" />
+        </div>
+      `;
+          });
+        } catch (err) {
+          console.log(err);
+        }
+      }
+
+      fetchData();
+    </script>
+  </body>
+</html>

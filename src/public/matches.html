@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Matches</title>
+  </head>
+  <body>
+    <div>
+      <div style="display: flex" class="score-container">
+        <div class="team">
+          <img src="" alt="teamA" />
+        </div>
+        <div class="time">start time</div>
+        <div class="team">
+          <img src="" alt="teamB" />
+        </div>
+      </div>
+    </div>
+    <script>
+      const scoreContainer = document.querySelector(".score-container");
+
+      function fetchData() {
+        fetch("http://localhost:9000/football/matches")
+          .then((response) => response.json())
+          .then((data) => console.log(data))
+          .catch((err) => console.log(err));
+      }
+
+      fetchData();
+    </script>
+  </body>
+</html>
